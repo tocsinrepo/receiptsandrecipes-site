@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /templates/
+Disallow: /scripts/
+Disallow: /data/
+
+Sitemap: https://receiptsandrecipes.com/sitemap.xml

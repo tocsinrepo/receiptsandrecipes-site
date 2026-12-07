@@ -1,44 +1,170 @@
 <!DOCTYPE html>
+<!-- Built from data/receipts.json. Edit the data, then run python3 scripts/build.py. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receipts &amp; Recipes</title>
-<style>
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:2rem 1.25rem;color:#222;line-height:1.6}
-a{color:#b5462f}
-h1{margin-bottom:.25rem}
-h2{margin-top:2rem}
-.label{display:inline-block;font-size:.85rem;color:#b5462f;font-weight:600}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #ddd;font-size:.9rem;color:#555}
-</style>
+<meta name="description" content="Everyday food ideas that start with a grocery receipt. A Tocsin LLC project.">
+<meta name="author" content="Tocsin LLC">
+<meta name="theme-color" content="#f3ecdf">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://receiptsandrecipes.com/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Receipts &amp; Recipes" href="/feed.xml">
+<meta property="og:site_name" content="Receipts &amp; Recipes">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Receipts &amp; Recipes">
+<meta property="og:description" content="Everyday food ideas that start with a grocery receipt. A Tocsin LLC project.">
+<meta property="og:url" content="https://receiptsandrecipes.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://receiptsandrecipes.com/assets/og.png">
+<meta property="og:image:alt" content="Receipts &amp; Recipes. Everyday food ideas that start with a grocery receipt.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Receipts &amp; Recipes">
+<meta name="twitter:description" content="Everyday food ideas that start with a grocery receipt. A Tocsin LLC project.">
+<meta name="twitter:image" content="https://receiptsandrecipes.com/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://receiptsandrecipes.com/#website",
+      "name": "Receipts & Recipes",
+      "url": "https://receiptsandrecipes.com/",
+      "description": "Everyday food ideas that start with a grocery receipt.",
+      "publisher": {
+        "@id": "https://receiptsandrecipes.com/#tocsin"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://receiptsandrecipes.com/#tocsin",
+      "name": "Tocsin LLC",
+      "email": "Info.tocsin@proton.me",
+      "url": "https://receiptsandrecipes.com/",
+      "sameAs": [
+        "https://www.instagram.com/receiptsrecipes/",
+        "https://x.com/receiptsrecipes"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Albuquerque",
+        "addressRegion": "NM",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://receiptsandrecipes.com/#webpage",
+      "url": "https://receiptsandrecipes.com/",
+      "name": "Receipts & Recipes",
+      "description": "Everyday food ideas that start with a grocery receipt. A Tocsin LLC project.",
+      "isPartOf": {
+        "@id": "https://receiptsandrecipes.com/#website"
+      },
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://receiptsandrecipes.com/#tocsin"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<header>
-<h1>Receipts &amp; Recipes</h1>
-<p>Everyday food ideas that start with a grocery receipt.</p>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+<div class="wrap-wide header-inner">
+<div class="header-top">
+<a class="brand" href="/">
+<span class="brand-name">Receipts &amp; Recipes</span>
+<span class="brand-tag">Everyday food ideas that start with a grocery receipt.</span>
+</a>
+<ul class="social social-header" aria-label="Social">
+<li><a href="https://www.instagram.com/receiptsrecipes/" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.3" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg>Instagram<span class="sr-only">@receiptsrecipes</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://x.com/receiptsrecipes" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>X<span class="sr-only">@receiptsrecipes</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+</ul>
+</div>
+<nav class="site-nav" aria-label="Primary">
+<ul>
+<li><a href="/" aria-current="page">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/offerings.html">Offerings</a></li><li><a href="/archive/">Archive</a></li><li><a href="/contact.html">Contact</a></li>
+</ul>
+</nav>
+</div>
 </header>
-<main>
+<main id="content">
+<div class="wrap">
+<h1>Receipts &amp; Recipes</h1>
+<p class="dek">Everyday food ideas that start with a grocery receipt.</p>
 <p>Welcome! Receipts &amp; Recipes takes real grocery receipts and turns them into useful, everyday food content: simple meals, smart pairings, and a friendly look at what ends up in the cart. We are a small project from Tocsin LLC.</p>
-
 <h2>From the receipt diary</h2>
+<p class="kicker">Published <time datetime="2026-11-04">November 4, 2026</time></p>
+<h3><a href="/receipts/2025-01-26-walmart/">Walmart, January 26, 2025</a></h3>
 <p>On Jan 26, 2025 a single Walmart grocery order totaled $75.29 and included Marketside broccoli florets, Johnsonville Beddar With Cheddar smoked sausage, Taste of the South triple cheddar pimento cheese, French bakery bread, POWERADE, Starbucks iced coffee, and Planet Oat oatmilk caramel coffee creamer on one receipt.</p>
+<section class="slip" aria-label="Grocery receipt">
 
-<h2>Recipe teaser: Dumpling and Broccoli Rice Bowl</h2>
-<p class="label">Teaser recipe. Not yet kitchen-tested.</p>
+<p class="slip-store">Walmart</p>
+<p class="slip-date"><time datetime="2025-01-26">January 26, 2025</time> · 7 items</p>
+<ul>
+<li>Marketside broccoli florets</li><li>Johnsonville Beddar With Cheddar smoked sausage</li><li>Taste of the South triple cheddar pimento cheese</li><li>French bakery bread</li><li>POWERADE</li><li>Starbucks iced coffee</li><li>Planet Oat oatmilk caramel coffee creamer</li>
+</ul>
+<p class="slip-total"><span>Order total</span><span>$75.29</span></p>
+<p class="slip-note">The published note gives the order total and these item names. It does not give a price for each item.</p>
+</section>
+<p><a href="/receipts/2025-01-26-walmart/">Permanent page for this receipt</a></p>
+<h2>Recipe teaser</h2>
+<p class="badge">Teaser recipe. Not yet kitchen-tested.</p>
 <p>From the grocery haul: frozen pork dumplings, broccoli florets, medium grain rice, soy sauce, hoisin. Serves 2.</p>
-<ol>
-<li>Cook 1 cup rice.</li>
-<li>Cook 10 dumplings as the bag says; steam broccoli 4 minutes.</li>
-<li>Stir 1 tbsp hoisin + 1 tbsp soy + 1 tbsp water.</li>
-<li>Serve dumplings and broccoli over rice with the sauce.</li>
+<p><a href="/receipts/2025-01-26-walmart/#recipe">Read the steps for Dumpling and Broccoli Rice Bowl</a></p>
+<h2>What a cart can become</h2>
+<ol class="offer-list">
+<li><h3>Receipt-diary posts</h3><p>A real cart, written down: date, store, total, and the items on that receipt.</p></li>
+<li><h3>Everyday recipes</h3><p>Simple meals drawn from a grocery haul, marked when they are still a teaser.</p></li>
+<li><h3>Budget meal ideas</h3><p>Dinner ideas that start from groceries already bought, with the receipt total left in view.</p></li>
 </ol>
-
-<h2>Say hello</h2>
-<p>Our socials are coming soon at @receiptsrecipes. Thanks for stopping by!</p>
+<p><a href="/offerings.html">See what this site offers</a> · <a href="/archive/">Browse the archive</a> · <a href="/about.html">Read the method</a></p>
+</div>
 </main>
-<footer>
-<p>&copy; 2026 Tocsin LLC, Albuquerque, NM &middot; <a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">SMS Terms</a> &middot; <a href="mailto:Info.tocsin@proton.me">Info.tocsin@proton.me</a></p>
+<footer class="site-footer">
+<div class="wrap-wide footer-grid">
+<div class="footer-brand">
+<a class="footer-name" href="/">Receipts &amp; Recipes</a>
+<p>Everyday food ideas that start with a grocery receipt.</p>
+<p>Tocsin LLC, Albuquerque, NM</p>
+</div>
+<nav aria-label="Explore">
+<h2>Explore</h2>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="/about.html">About</a></li>
+<li><a href="/offerings.html">Offerings</a></li>
+<li><a href="/archive/">Archive</a></li>
+<li><a href="/contact.html">Contact</a></li>
+</ul>
+</nav>
+<nav aria-label="Policies">
+<h2>Policies</h2>
+<ul>
+<li><a href="/privacy.html">Privacy Policy</a></li>
+<li><a href="/terms.html">SMS Terms</a></li>
+<li><a href="/disclosure.html">Affiliate disclosure</a></li>
+<li><a href="/sitemap.xml">Sitemap</a></li>
+<li><a href="/feed.xml">RSS</a></li>
+<li><a href="mailto:Info.tocsin@proton.me">Info.tocsin@proton.me</a></li>
+</ul>
+<h2>Social</h2>
+<ul class="social">
+<li><a href="https://www.instagram.com/receiptsrecipes/" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.3" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg>Instagram <span class="at">@receiptsrecipes</span><span class="sr-only"> (opens in a new tab)</span></a></li><li><a href="https://x.com/receiptsrecipes" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>X <span class="at">@receiptsrecipes</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+</ul>
+</nav>
+</div>
+<div class="wrap-wide">
+<p class="copy">&copy; 2026 Tocsin LLC, Albuquerque, NM</p>
+</div>
 </footer>
 </body>
 </html>
