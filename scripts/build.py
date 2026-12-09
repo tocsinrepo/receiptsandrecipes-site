@@ -811,10 +811,17 @@ def main() -> None:
     data = load()
     site = data["site"]
     receipts = data["receipts"]
-    for folder in ("archive", "receipts"):
-        target = ROOT / folder
-        if target.exists():
-            shutil.rmtree(target)
+    archive = ROOT / "archive"
+    if archive.exists():
+        shutil.rmtree(archive)
+    # Diary posts live in receipts/<id>/index.html. Flat files in receipts/
+    # are launch-site pages from main (receipts/index.html and
+    # receipts/<id>.html) and must survive a rebuild.
+    receipts_dir = ROOT / "receipts"
+    if receipts_dir.exists():
+        for child in receipts_dir.iterdir():
+            if child.is_dir():
+                shutil.rmtree(child)
 
     pages: list[tuple[str, str]] = []
 

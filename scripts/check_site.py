@@ -20,6 +20,18 @@ SMS = (
     "any third parties."
 )
 ALLOWED_HOSTS = {"www.instagram.com", "x.com"}
+INSTAGRAM_HANDLE = "receiptsnrecipes"
+INSTAGRAM_URL = "https://www.instagram.com/receiptsnrecipes/"
+X_HANDLE = "receiptsrecipes"
+# Launch pages brought over from main. They use the launch stylesheet and
+# do not carry diary JSON-LD. The handle check still covers them.
+LAUNCH_PAGES = {
+    "receipt-dinners-1/index.html",
+    "receipts/2025-01-26-walmart.html",
+    "receipts/index.html",
+    "recipes/dumpling-and-broccoli-rice-bowl.html",
+    "recipes/index.html",
+}
 
 
 class Parser(HTMLParser):
@@ -102,11 +114,12 @@ def main() -> int:
         fail(problems, f"CNAME is {cname!r}")
     if not (ROOT / ".nojekyll").is_file():
         fail(problems, "missing .nojekyll")
-    if site["instagramHandle"] != "receiptsrecipes" or site["xHandle"] != "receiptsrecipes":
-        fail(
-            problems,
-            "social handles drifted from the repo copy @receiptsrecipes",
-        )
+    if site["instagramHandle"] == "receiptsrecipes":
+        fail(problems, "found the old Instagram handle @receiptsrecipes")
+    elif site["instagramHandle"] != INSTAGRAM_HANDLE:
+        fail(problems, "instagram handle must be @receiptsnrecipes")
+    if site["xHandle"] != X_HANDLE:
+        fail(problems, "x handle drifted from @receiptsrecipes")
 
     pages: dict[str, Parser] = {}
     html_files = [
@@ -127,14 +140,18 @@ def main() -> int:
             fail(problems, f"{path} missing skip link")
         if 'name="viewport"' not in text:
             fail(problems, f"{path} missing viewport")
-        if "application/ld+json" not in text and path.name != "placeholder":
+        relative = str(path.relative_to(ROOT))
+        launch = relative in LAUNCH_PAGES
+        if "application/ld+json" not in text and not launch:
             fail(problems, f"{path} missing json-ld")
         external_scripts = [attr for attr, _ in parser.scripts if attr.get("src")]
         if external_scripts:
             fail(problems, f"{path} loads an external script")
-        for sheet in parser.stylesheets:
-            if sheet != "/assets/site.css":
-                fail(problems, f"{path} uses stylesheet {sheet}")
+        expected_sheet = "/css/site.css" if launch else "/assets/site.css"
+        if parser.stylesheets != [expected_sheet]:
+            fail(problems, f"{path} uses stylesheet {parser.stylesheets}")
+        if not launch and INSTAGRAM_URL not in text:
+            fail(problems, f"{relative} missing Instagram link {INSTAGRAM_URL}")
         for attr, body in parser.scripts:
             if attr.get("type") == "application/ld+json":
                 try:
@@ -158,6 +175,16 @@ def main() -> int:
         "assets/site.css",
         "assets/favicon.svg",
         "assets/og.png",
+        "receipt-dinners-1/index.html",
+        "assets/receipt-dinners-1/receipt-2026-11-22-hmart-redacted.png",
+        "assets/receipts/2025-01-26-walmart.webp",
+        "css/site.css",
+        "favicon.ico",
+        "favicon.svg",
+        "receipts/index.html",
+        "receipts/2025-01-26-walmart.html",
+        "recipes/index.html",
+        "recipes/dumpling-and-broccoli-rice-bowl.html",
     ]
     for receipt in receipts:
         required.append(f"receipts/{receipt['id']}/index.html")
@@ -210,8 +237,24 @@ def main() -> int:
     for name in ("Wren", "Gio", "Teo"):
         if re.search(rf"\b{name}\b", blob, re.I):
             fail(problems, f"found disallowed name {name}")
-    if re.search(r"tiktok|facebook|receiptsnrecipes", blob, re.I):
+    if re.search(r"tiktok|facebook", blob, re.I):
         fail(problems, "found a social target that should not be on the site")
+    # X still uses @receiptsrecipes. Everywhere else, that string is the old
+    # Instagram handle and must not appear.
+    x_profile = re.compile(
+        r'<a\b[^>]*href="https://x\.com/receiptsrecipes"[^>]*>.*?</a>',
+        re.I | re.S,
+    )
+    scrubbed = x_profile.sub("", blob).replace("https://x.com/receiptsrecipes", "")
+    if re.search(r"receiptsrecipes", scrubbed, re.I):
+        fail(problems, "found the old Instagram handle @receiptsrecipes")
+    for url in re.findall(r"https://www\.instagram\.com/[A-Za-z0-9._]+/?", blob):
+        normalized = url if url.endswith("/") else url + "/"
+        if normalized.lower() != INSTAGRAM_URL:
+            fail(
+                problems,
+                f"instagram link {url} is not {INSTAGRAM_URL}",
+            )
     diary = receipts[0]["diary"]
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     entry = (ROOT / "receipts" / receipts[0]["id"] / "index.html").read_text(encoding="utf-8")
