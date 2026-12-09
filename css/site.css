@@ -1,0 +1,530 @@
+/* Receipts & Recipes
+   Static styles. No third-party fonts, analytics, or remote assets. */
+
+:root {
+  --paper: #f3eee4;
+  --paper-deep: #e6dfd2;
+  --slot: #e4dcd0;
+  --card: #fffdf8;
+  --ink: #1b1714;
+  --muted: #3f3833;
+  --rust: #8d311f;
+  --line: #cfc4b4;
+  --max: 68rem;
+  --measure: 40rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  margin: 0 0 0.6rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin: 0 0 0.4rem;
+}
+
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--rust);
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: var(--card);
+  padding: 0.55rem 0.8rem;
+  z-index: 5;
+  text-decoration: none;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.wrap {
+  width: min(100% - 2rem, var(--max));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--paper);
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.85rem 0 0.7rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.wordmark {
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.wordmark:hover {
+  color: var(--ink);
+}
+
+.wordmark .amp {
+  color: var(--rust);
+  font-style: italic;
+  font-weight: 700;
+  padding-inline: 0.12em;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.35rem;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.nav-list a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--rust);
+}
+
+main {
+  flex: 1 0 auto;
+  padding: 2rem 0 3.5rem;
+}
+
+.kicker {
+  margin: 0 0 0.45rem;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.lede,
+.measure,
+.measure p,
+.measure li {
+  max-width: 65ch;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  max-width: 10.2em;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  margin-bottom: 1rem;
+}
+
+.lede {
+  font-size: 1.125rem;
+  color: var(--ink);
+}
+
+.home-grid {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2.75rem;
+}
+
+.section-rule {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.label {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--rust);
+  color: var(--rust);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.entry-card {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.entry-card img {
+  display: block;
+  width: min(100%, 22rem);
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(27, 23, 20, 0.18);
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 18rem;
+  margin: 0.25rem 0 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+
+.order-total strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2rem;
+}
+
+.page-head {
+  max-width: var(--measure);
+  margin-bottom: 2rem;
+}
+
+.recipe-sheet,
+.legal,
+.about-sheet,
+.receipt-sheet {
+  max-width: var(--measure);
+}
+
+.recipe-sheet h2,
+.receipt-sheet h2,
+.about-sheet h2 {
+  margin-top: 2rem;
+}
+
+.photo-slot {
+  margin: 0 0 1.5rem;
+}
+
+.photo-slot .slot {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  aspect-ratio: 4 / 3;
+  max-width: 32rem;
+  background: var(--slot);
+  border: 1px dashed var(--ink);
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.placeholder {
+  background: var(--paper-deep);
+  padding: 0.75rem 0.9rem;
+  max-width: 65ch;
+  color: var(--ink);
+}
+
+.placeholder .soon,
+.photo-slot .slot span {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.placeholder .soon {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--rust);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.steps {
+  padding-left: 1.25rem;
+}
+
+.steps li + li {
+  margin-top: 0.45rem;
+}
+
+.ingredients {
+  padding-left: 1.15rem;
+}
+
+.receipt-card img {
+  display: block;
+  width: min(100%, 32rem);
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(27, 23, 20, 0.2);
+}
+
+.caption {
+  max-width: 65ch;
+  font-size: 1.05rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 8.75rem 1fr;
+  gap: 0.75rem;
+  max-width: 24rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35rem;
+}
+
+.facts dt {
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-height: 44px;
+  padding: 0.7rem 0.95rem;
+  background: var(--rust);
+  color: var(--card);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cta span {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: var(--ink);
+  color: var(--card);
+}
+
+address {
+  font-style: normal;
+}
+
+.site-footer {
+  border-top: 1px solid var(--ink);
+  background: var(--paper-deep);
+  padding: 1.25rem 0 2rem;
+  color: var(--ink);
+  font-size: 0.98rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  list-style: none;
+  margin: 0.35rem 0;
+  padding: 0;
+}
+
+.site-footer a {
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-footer .social {
+  margin: 0.2rem 0 0;
+  max-width: 65ch;
+}
+
+.home-hello {
+  margin-top: 2.75rem;
+}
+
+@media (min-width: 800px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .entry-card {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .entry-card img {
+    width: 100%;
+  }
+}
+
+main.wrap > .page-head,
+main.wrap > .recipe-sheet,
+main.wrap > .receipt-sheet,
+main.wrap > .about-sheet,
+main.wrap > .legal,
+main.wrap > .index-list,
+main.wrap > .placeholder {
+  margin-inline: auto;
+}
+
+main.wrap > .index-list,
+main.wrap > .placeholder {
+  max-width: var(--measure);
+}
+
+@media (max-width: 640px) {
+  .header-bar {
+    align-items: flex-start;
+    padding-top: 0.55rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .label,
+  .placeholder,
+  .photo-slot .slot,
+  .cta {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  .skip,
+  .site-header nav,
+  .site-footer ul {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  a {
+    color: #000;
+    text-decoration: underline;
+  }
+}
