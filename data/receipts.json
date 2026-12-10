@@ -1,0 +1,79 @@
+{
+  "_readme": "Source of truth for receipt posts. Add a real receipt by copying an object in receipts, then run python3 scripts/build.py from the repo root. Do not invent receipts, item prices, stores, or dates. id: lowercase letters, numbers, hyphens. receiptDate is the date on the receipt. published is the date that post first went on this website (YYYY-MM-DD), which can be later than the grocery trip. items are the names published for that receipt, not recipe ingredients. Leave affiliateSlots href null and status not-live until a merchant link is real. Keys that start with _ are notes for editors and are not printed on the site.",
+  "site": {
+    "name": "Receipts & Recipes",
+    "tagline": "Everyday food ideas that start with a grocery receipt.",
+    "welcome": "Welcome! Receipts & Recipes takes real grocery receipts and turns them into useful, everyday food content: simple meals, smart pairings, and a friendly look at what ends up in the cart. We are a small project from Tocsin LLC.",
+    "url": "https://receiptsandrecipes.com",
+    "locale": "en",
+    "email": "Info.tocsin@proton.me",
+    "publisher": "Tocsin LLC",
+    "locality": "Albuquerque",
+    "region": "NM",
+    "instagramHandle": "receiptsnrecipes",
+    "xHandle": "receiptsrecipes",
+    "_socialNote": "Instagram is @receiptsnrecipes (https://www.instagram.com/receiptsnrecipes/). The old Instagram handle @receiptsrecipes must not appear. X stays @receiptsrecipes.",
+    "copyrightYear": "2026",
+    "pagesLastmod": "2026-12-07",
+    "privacyEffective": "November 4, 2026"
+  },
+  "receipts": [
+    {
+      "id": "2025-01-26-walmart",
+      "title": "Walmart, January 26, 2025",
+      "receiptDate": "2025-01-26",
+      "published": "2026-11-04",
+      "modified": "2026-11-04",
+      "_publishedNote": "The diary text, order total, item names, and recipe teaser first went on the public homepage on 2026-11-04 (commit 0e1e36b, merged to main as 122fb5a).",
+      "store": "Walmart",
+      "total": "75.29",
+      "currency": "USD",
+      "diary": "On Jan 26, 2025 a single Walmart grocery order totaled $75.29 and included Marketside broccoli florets, Johnsonville Beddar With Cheddar smoked sausage, Taste of the South triple cheddar pimento cheese, French bakery bread, POWERADE, Starbucks iced coffee, and Planet Oat oatmilk caramel coffee creamer on one receipt.",
+      "items": [
+        "Marketside broccoli florets",
+        "Johnsonville Beddar With Cheddar smoked sausage",
+        "Taste of the South triple cheddar pimento cheese",
+        "French bakery bread",
+        "POWERADE",
+        "Starbucks iced coffee",
+        "Planet Oat oatmilk caramel coffee creamer"
+      ],
+      "recipe": {
+        "name": "Dumpling and Broccoli Rice Bowl",
+        "label": "Teaser recipe. Not yet kitchen-tested.",
+        "kitchenTested": false,
+        "serves": 2,
+        "haulLine": "From the grocery haul: frozen pork dumplings, broccoli florets, medium grain rice, soy sauce, hoisin. Serves 2.",
+        "ingredients": [
+          "frozen pork dumplings",
+          "broccoli florets",
+          "medium grain rice",
+          "soy sauce",
+          "hoisin"
+        ],
+        "steps": [
+          "Cook 1 cup rice.",
+          "Cook 10 dumplings as the bag says; steam broccoli 4 minutes.",
+          "Stir 1 tbsp hoisin + 1 tbsp soy + 1 tbsp water.",
+          "Serve dumplings and broccoli over rice with the sauce."
+        ]
+      },
+      "affiliateSlots": [
+        {
+          "id": "after-items",
+          "status": "not-live",
+          "href": null,
+          "label": "Affiliate link placeholder",
+          "note": "Not live. No merchant link is attached to the items on this receipt."
+        },
+        {
+          "id": "after-recipe",
+          "status": "not-live",
+          "href": null,
+          "label": "Affiliate link placeholder",
+          "note": "Not live. No merchant link is attached to this recipe."
+        }
+      ]
+    }
+  ]
+}

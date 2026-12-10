@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Receipts &amp; Recipes</title>
+    <link>https://receiptsandrecipes.com/</link>
+    <description>Everyday food ideas that start with a grocery receipt.</description>
+    <language>en-us</language>
+    <copyright>2026 Tocsin LLC</copyright>
+    <managingEditor>Info.tocsin@proton.me (Tocsin LLC)</managingEditor>
+    <lastBuildDate>Wed, 04 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Walmart, January 26, 2025</title>
+      <link>https://receiptsandrecipes.com/receipts/2025-01-26-walmart/</link>
+      <guid isPermaLink="true">https://receiptsandrecipes.com/receipts/2025-01-26-walmart/</guid>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
+      <description>On Jan 26, 2025 a single Walmart grocery order totaled $75.29 and included Marketside broccoli florets, Johnsonville Beddar With Cheddar smoked sausage, Taste of the South triple cheddar pimento cheese, French bakery bread, POWERADE, Starbucks iced coffee, and Planet Oat oatmilk caramel coffee creamer on one receipt.</description>
+    </item>
+  </channel>
+</rss>

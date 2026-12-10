@@ -2,26 +2,46 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://receiptsandrecipes.com/</loc>
-  </url>
-  <url>
-    <loc>https://receiptsandrecipes.com/recipes/</loc>
-  </url>
-  <url>
-    <loc>https://receiptsandrecipes.com/recipes/dumpling-and-broccoli-rice-bowl.html</loc>
-  </url>
-  <url>
-    <loc>https://receiptsandrecipes.com/receipts/</loc>
-  </url>
-  <url>
-    <loc>https://receiptsandrecipes.com/receipts/2025-01-26-walmart.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://receiptsandrecipes.com/about.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/offerings.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/contact.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/disclosure.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://receiptsandrecipes.com/privacy.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://receiptsandrecipes.com/terms.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/archive/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/archive/2025/01/</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/archive/store/walmart/</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://receiptsandrecipes.com/receipts/2025-01-26-walmart/</loc>
+    <lastmod>2026-11-04</lastmod>
   </url>
 </urlset>
